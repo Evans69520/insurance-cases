@@ -1,9 +1,12 @@
 .DS_Store
 *.bak
 *.py
+*.sh
+*.plist
 *.zip
 batch_tmp/
 batch_jobs.json
 raw_txt/
 .env
 deploy_site/
+*.log
