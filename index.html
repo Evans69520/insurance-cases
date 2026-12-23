@@ -1755,5 +1755,26 @@
     initDropdowns();
     renderAll();
 </script>
+
+<style>
+#syncStatusBadge{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 4px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,0.92);border:1px solid rgba(148,163,184,0.35);font-size:13px;color:#334155;line-height:1.4;box-shadow:0 1px 3px rgba(0,0,0,0.06)}
+#syncStatusBadge b{color:#0f172a}
+</style>
+<script>
+(async function(){
+  var b=document.createElement("div");b.id="syncStatusBadge";
+  var anchor=document.querySelector("header h1, h1")||document.body.firstElementChild;
+  if(anchor&&anchor.parentNode){anchor.parentNode.insertBefore(b,anchor.nextSibling);}else{document.body.prepend(b);}
+  var fd=(Array.isArray(window.caseData)&&window.caseData[0]&&window.caseData[0].basicInfo)?window.caseData[0].basicInfo.date:"";
+  b.innerHTML="📅 最新判決：<b>"+(fd||"載入中")+"</b>";
+  try{
+    var r=await fetch("status.json?t="+Date.now());
+    if(r.ok){
+      var d=await r.json();
+      b.innerHTML="🔄 系統更新至：<b>"+(d.lastChecked||"")+"</b> <span>｜</span> 📅 最新判決：<b>"+(d.latestCaseDate||fd)+"</b>";
+    }
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
